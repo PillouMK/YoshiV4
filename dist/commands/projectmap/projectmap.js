@@ -31,16 +31,10 @@ module.exports = {
             const team = global_1.globalData.getTeam(interaction.guildId ?? "");
             if (team?.rosters == undefined)
                 return;
-            const choices = [
-                {
-                    name: `${team.tag} | ${team.name}`,
-                    value: team.tag,
-                },
-                ...team.rosters.map((choice) => ({
-                    name: `${choice.tag} | ${choice.name}`,
-                    value: choice.tag.toString(),
-                })),
-            ];
+            const choices = team.rosters.map((choice) => ({
+                name: `${choice.tag} | ${choice.name}`,
+                value: choice.tag.toString(),
+            }));
             await interaction.respond(choices);
         }
         else if (focusedOption.name === "game") {

@@ -96,6 +96,7 @@ for (const folder of selectMenusFolders) {
 }
 bot.on(discord_js_1.Events.GuildMemberAdd, async (member) => {
     try {
+        console.log("New member joined:", member.user.username);
         (0, generalController_1.playerAddInGuild)(bot, member);
     }
     catch (e) {

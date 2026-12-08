@@ -167,9 +167,7 @@ const _createUsersBulk = (createUsers) => postToApi(`${endpoint.users}/bulk`, {
     users: createUsers,
 });
 exports._createUsersBulk = _createUsersBulk;
-const _createUser = (createUser) => postToApi(`${endpoint.users}`, {
-    users: createUser,
-});
+const _createUser = (createUser) => postToApi(`${endpoint.users}`, createUser);
 exports._createUser = _createUser;
 const _getUser = async (user_id) => {
     try {

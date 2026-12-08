@@ -37,7 +37,7 @@ const makeProjectMapRankingFields = (map_stats) => {
         const space = index < 9 ? ` ` : "";
         idMapField += `\`${index + 1}${space} : \` **${map.tag}** \n`;
         scoreField += `\`${(0, generalController_1.addBlank)(map.weighted_average.toString(), maxLength.score)} pts\`\n`;
-        const win_rate = map.win_rate * 100;
+        const win_rate = Number(map.win_rate * 100).toFixed(2);
         iterationField += `\`${(0, generalController_1.addBlank)(map.iteration.toString(), maxLength.iteration)} - ${(0, generalController_1.addBlank)(`${win_rate.toString()}%`, 4)}\`\n`;
         if (idMapField.length > 1000) {
             rankingFields.push({
