@@ -278,10 +278,7 @@ export const _createUsersBulk = (
 
 export const _createUser = (
   createUser: UserCreate,
-): Promise<ResponseAPI<any>> =>
-  postToApi(`${endpoint.users}`, {
-    users: createUser,
-  });
+): Promise<ResponseAPI<any>> => postToApi(`${endpoint.users}`, createUser);
 
 export const _getUser = async (
   user_id: string,

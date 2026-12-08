@@ -20,42 +20,36 @@ module.exports = {
       option
         .setName("month")
         .setDescription("Nombre de mois max des données")
-        .setRequired(false)
+        .setRequired(false),
     )
     .addStringOption((option) =>
       option
         .setName("roster")
         .setDescription("Choose a roster")
         .setRequired(false)
-        .setAutocomplete(true)
+        .setAutocomplete(true),
     )
     .addStringOption((option) =>
       option
         .setName("game")
         .setDescription("Jeu")
         .setRequired(false)
-        .setAutocomplete(true)
+        .setAutocomplete(true),
     ),
   async autocomplete(interaction: AutocompleteInteraction) {
     if (!interaction) return;
     const focusedOption = interaction.options.getFocused(true);
     if (focusedOption.name === "roster") {
       const team: Team | undefined = globalData.getTeam(
-        interaction.guildId ?? ""
+        interaction.guildId ?? "",
       );
 
       if (team?.rosters == undefined) return;
 
-      const choices = [
-        {
-          name: `${team.tag} | ${team.name}`,
-          value: team.tag,
-        },
-        ...team.rosters.map((choice) => ({
-          name: `${choice.tag} | ${choice.name}`,
-          value: choice.tag.toString(),
-        })),
-      ];
+      const choices = team.rosters.map((choice) => ({
+        name: `${choice.tag} | ${choice.name}`,
+        value: choice.tag.toString(),
+      }));
 
       await interaction.respond(choices);
     } else if (focusedOption.name === "game") {
@@ -96,7 +90,7 @@ module.exports = {
       false,
       team_id,
       roster_tag,
-      month ?? undefined
+      month ?? undefined,
     );
     try {
       await interaction.reply({

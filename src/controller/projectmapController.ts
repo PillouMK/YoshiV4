@@ -62,24 +62,24 @@ export const maxLengthFields = (mapStats: MapStats[]): MaxLengthField => {
     idMap: Math.max(
       ...mapStats.map((elt) => {
         return elt.tag.toString().length;
-      })
+      }),
     ),
     iteration: Math.max(
       ...mapStats.map((elt) => {
         return elt.iteration.toString().length;
-      })
+      }),
     ),
     score: Math.max(
       ...mapStats.map((elt) => {
         return elt.weighted_average.toString().length;
-      })
+      }),
     ),
   };
   return maxLength;
 };
 
 export const makeProjectMapRankingFields = (
-  map_stats: MapStats[]
+  map_stats: MapStats[],
 ): RankingField[] => {
   const rankingFields: RankingField[] = [];
   let idMapField: string = "";
@@ -91,12 +91,12 @@ export const makeProjectMapRankingFields = (
     idMapField += `\`${index + 1}${space} : \` **${map.tag}** \n`;
     scoreField += `\`${addBlank(
       map.weighted_average.toString(),
-      maxLength.score
+      maxLength.score,
     )} pts\`\n`;
-    const win_rate = map.win_rate * 100;
+    const win_rate = Number(map.win_rate * 100).toFixed(2);
     iterationField += `\`${addBlank(
       map.iteration.toString(),
-      maxLength.iteration
+      maxLength.iteration,
     )} - ${addBlank(`${win_rate.toString()}%`, 4)}\`\n`;
 
     if (idMapField.length > 1000) {
@@ -129,7 +129,7 @@ export const makeProjectMapRankingFields = (
 };
 
 export const makeProjectMapMobileRankingField = (
-  map_stats: MapStats[]
+  map_stats: MapStats[],
 ): APIEmbedField[] => {
   const maxLength: MaxLengthField = maxLengthFields(map_stats);
   const rankingField: APIEmbedField[] = [];
@@ -140,11 +140,11 @@ export const makeProjectMapMobileRankingField = (
     const idMap: string = addBlank(map.tag, maxLength.idMap);
     const score: string = addBlank(
       map.weighted_average.toString(),
-      maxLength.idMap
+      maxLength.idMap,
     );
     const iteration: string = addBlank(
       map.iteration.toString(),
-      maxLength.idMap
+      maxLength.idMap,
     );
     const win_rate_s = addBlank(`${win_rate.toString()}%`, 4);
 
@@ -174,7 +174,7 @@ export const makeEmbedProjectMap = (
   map_stats: GetMapStats,
   isMobile: boolean,
   team: Team,
-  roster: Roster | undefined
+  roster: Roster | undefined,
 ): EmbedBuilder => {
   const rankingEmbed = new EmbedBuilder()
     .setColor(0x2ecc71)
@@ -211,7 +211,7 @@ export const makeEmbedProjectMap = (
       });
     } else {
       const rankingFieldsValid = makeProjectMapMobileRankingField(
-        map_stats.stats
+        map_stats.stats,
       );
       rankingEmbed.addFields({
         name: `.`,
@@ -231,7 +231,7 @@ export const rankingMessage = (
   isMobile: boolean,
   team_id: string,
   roster_tag: string | undefined,
-  month: number | undefined
+  month: number | undefined,
 ): RankingMessage => {
   const team = globalData.getTeam(team_id)!;
   const roster = globalData.getRoster(team_id, roster_tag ?? "") ?? undefined;
@@ -239,7 +239,7 @@ export const rankingMessage = (
   const buttons = makeButtonList(roster_tag, isMobile);
   const file: AttachmentBuilder = new AttachmentBuilder(
     "./image/LaYoshiFamily.png",
-    { description: "Team logo" }
+    { description: "Team logo" },
   );
   const embed = makeEmbedProjectMap(map_stats, isMobile, team, roster);
   return {
@@ -253,7 +253,7 @@ export const rankingMessage = (
 const messageRecap = (
   team: Team,
   month: number | undefined,
-  roster: Roster | undefined
+  roster: Roster | undefined,
 ) => {
   return `**ProjectMap ${team.name} ${roster ? `- ${roster.name}**` : `**`} : ${
     month ? `** données des ${month} derniers mois` : ``
@@ -262,7 +262,7 @@ const messageRecap = (
 
 const makeButtonList = (
   roster_tag: string | undefined,
-  isMobile: boolean
+  isMobile: boolean,
 ): ActionRowBuilder<ButtonBuilder> => {
   const labelView: string = isMobile ? "Vue PC" : "Vue Mobile";
   const idView = isMobile ? "pc" : "mobile";
@@ -270,7 +270,7 @@ const makeButtonList = (
     new ButtonBuilder()
       .setCustomId(`projectmap-${idView}-${roster_tag ?? ""}`)
       .setLabel(labelView)
-      .setStyle(ButtonStyle.Primary)
+      .setStyle(ButtonStyle.Primary),
   );
 };
 

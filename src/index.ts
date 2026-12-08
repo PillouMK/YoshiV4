@@ -136,6 +136,7 @@ for (const folder of selectMenusFolders) {
 
 bot.on(Events.GuildMemberAdd, async (member: GuildMember) => {
   try {
+    console.log("New member joined:", member.user.username);
     playerAddInGuild(bot, member);
   } catch (e) {
     console.log("error while adding", e);
